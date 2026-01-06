@@ -1,0 +1,293 @@
+/* 
+ * Pinhole Photography Assistant - Rams Edition
+ * Other Module Styles (Timer, Formulas, etc.)
+ */
+
+/* ===== TIMER MODULE ===== */
+.timer-display {
+  background-color: var(--color-text);
+  color: var(--color-background);
+  font-size: 3rem;
+  font-weight: 500;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--border-radius);
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  min-height: 100px;
+  display: flex;
+  flex-direction: column; /* Stack children vertically */
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-display span {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  margin-bottom: 0;
+}
+
+/* Timer digits display (the main time display) */
+.timer-digits-display {
+  display: block !important;
+  width: 100% !important;
+  line-height: 1.1 !important;
+  height: auto !important;
+  position: relative !important;
+}
+
+/* Original duration display (shown below the main time) */
+.timer-original-duration-display {
+  display: block !important;
+  width: 100% !important;
+  font-size: 0.3em !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  margin-top: 0.5em !important;
+  line-height: 1 !important;
+  position: relative !important;
+}
+
+/* Flash effect for timer - inverts colors when start button is clicked */
+.timer-display--flash {
+  background-color: var(--color-background) !important;
+  color: var(--color-text) !important;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+/* Ensure the original duration value also inverts color during flash */
+.timer-display--flash .timer-original-duration-display {
+  color: rgba(0, 0, 0, 0.7) !important;
+}
+
+.timer-controls {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+}
+
+.timer-controls button {
+  border-radius: var(--border-radius-pill);
+  padding: var(--spacing-sm) var(--spacing-lg);
+}
+
+/* ===== FORMULA DISPLAY ===== */
+.formula-display {
+  font-family: monospace;
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-small);
+  color: var(--color-text-secondary);
+  background-color: rgba(0, 0, 0, 0.03);
+  padding: 8px;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+.inline-formula-display {
+  height: auto;
+  padding: 0 1rem;
+  margin-bottom: 0;
+  background-color: transparent;
+  border: none;
+  display: inline-block;
+  font-size: 0.9rem;
+}
+
+.formula-example {
+  font-size: 1em;
+  color: #666;
+  font-family: var(--font-family);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* Exposure row styling */
+.exposure-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  width: 100%;  /* Ensure full width */
+  padding: 0.5rem 0;  /* Add some vertical padding */
+}
+
+.exposure-row label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #222;
+  flex: 1 1 auto;  /* Allow label to grow */
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.01em;
+  white-space: nowrap;  /* Prevent wrapping */
+}
+
+.exposure-row .calculated-value {
+  flex: 0 0 auto;
+  margin-top: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: right;
+  min-width: 120px;
+  white-space: nowrap;  /* Prevent wrapping */
+}
+
+/* ===== CALCULATION RESULTS ===== */
+.result-display {
+  background-color: var(--color-control);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--spacing-lg);
+}
+
+.calculation-result {
+  background-color: var(--color-control);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--spacing-lg);
+}
+
+.calculated-value {
+  font-size: var(--font-large);
+  font-weight: 500;
+  margin-top: var(--spacing-xs);
+}
+
+/* ===== GRAPH DISPLAY ===== */
+.graph-container {
+  position: relative;
+  height: 200px;
+  margin: 2rem 0;
+  background-color: #f8f8f8;
+  border-radius: 4px;
+  padding: 20px;
+  overflow: hidden; /* Prevent overflow */
+}
+
+.graph-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.graph-label {
+  position: absolute;
+  font-size: 0.7rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.x-axis-title {
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.y-axis-title {
+  top: 50%;
+  left: 5px;
+  transform: rotate(-90deg) translateX(-50%);
+  transform-origin: left center;
+}
+
+.x-min {
+  bottom: 5px;
+  left: 40px;
+}
+
+.x-max {
+  bottom: 5px;
+  right: 40px;
+}
+
+/* Hide graph if it's causing issues */
+.graph-container:empty {
+  display: none;
+}
+
+/* Reciprocity graph specific styles */
+#reciprocity-container {
+  position: relative;
+  height: 200px;
+  margin: 2rem 0;
+  background-color: #f8f8f8;
+  border-radius: 4px;
+  padding: 20px;
+  overflow: hidden;
+}
+
+#reciprocity-graph {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  max-width: 100%;
+}
+
+/* Hide canvas if it's causing layout issues */
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== LEGACY ELEMENT HIDING ===== */
+#lux-reference-values {
+  display: none !important;
+}
+
+/* ===== METER METHOD STYLES ===== */
+.meter-method {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0;
+  border-left: none;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* ===== LIGHT READING INDICATOR ===== */
+.light-reading-indicator {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background-color: #ff3b30;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  box-shadow: 0 0 0 2px white, 0 0 4px rgba(0,0,0,0.3);
+  pointer-events: none;
+}
+
+.light-level-gradient {
+  background: linear-gradient(to right,
+    #0a1628, /* Night scenes */
+    #1a2940, /* Night street scenes */
+    #2a4366, /* Home interiors at night */
+    #4169a0, /* Sunrise/Sunset scenes */
+    #6088c0, /* Overcast day */
+    #80a7df, /* Sunny day (open shade) */
+    #a0c6ff  /* Bright sunny day */
+  );
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+@media (max-width: 600px) {
+  .timer-display {
+    font-size: 2.5rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .exposure-row {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  
+  .graph-container {
+    height: 150px;
+  }
+}

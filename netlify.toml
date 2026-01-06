@@ -1,0 +1,8 @@
+[build]
+  publish = "build_ts/"
+  command = ""
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

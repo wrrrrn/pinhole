@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Pinhole Exposure Calculator - A minimalist calculator for pinhole photography exposure times">
+  <title>Pinhole Exposure Calculator - Rams Edition</title>
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/rams-base.css">
+  <link rel="stylesheet" href="css/rams-forms.css">
+  <link rel="stylesheet" href="css/rams-light-meter.css">
+  <link rel="stylesheet" href="css/rams-camera.css">
+  <link rel="stylesheet" href="css/rams-modules.css">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "js-selectors": "./constants/selectors.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="app-container" data-testid="app-container">
+    <header>
+      <h1>Pinhole Exposure Calculator</h1>
+    </header>
+
+    <main>
+      <!-- Camera Setup Module -->
+      <section class="module camera-setup" data-testid="camera-container">
+        <h2 class="module-title">Camera Setup</h2>
+        
+        <div class="control-group">
+          <label for="focal-length">Focal Length</label>
+          <div class="value-pill-container" id="focal-length-pill-container" data-testid="focal-length-pills">
+            <button class="value-pill" data-value="20" data-testid="focal-length-pill-20mm">20</button>
+            <button class="value-pill" data-value="35" data-testid="focal-length-pill-35mm">35</button>
+            <button class="value-pill" data-value="50" data-testid="focal-length-pill-50mm">50</button>
+            <button class="value-pill" data-value="75" data-testid="focal-length-pill-75mm">75</button>
+            <button class="value-pill" data-value="100" data-testid="focal-length-pill-100mm">100</button>
+            <button class="value-pill" data-value="150" data-testid="focal-length-pill-150mm">150</button>
+            <button class="value-pill" data-value="200" data-testid="focal-length-pill-200mm">200</button>
+          </div>
+
+        </div>
+        
+        <div class="control-group">
+          <label for="pinhole-diameter">Pinhole Diameter</label>
+          <div class="slider-control">
+            <input type="range" id="pinhole-diameter" class="notched pinhole-diameter" min="0.1" max="0.5" step="0.01" value="0.3" data-testid="pinhole-diameter-input">
+            <span id="pinhole-diameter-output" data-testid="pinhole-diameter-output">0.3</span>
+            <span>mm</span>
+          </div>
+        </div>
+        
+        <div class="result-display">
+          <div class="formula-display">f-stop = Focal Length / Pinhole Diameter</div>
+          <label>Calculated f-stop</label>
+          <div class="calculated-value" id="f-stop" data-testid="f-stop-output">166.7</div>
+        </div>
+      </section>
+      
+      <!-- Film Settings Module -->
+      <section class="module film-settings" data-testid="film-container">
+        <h2 class="module-title">Film Settings</h2>
+        
+        <div class="control-group">
+          <label for="film-iso">Film ISO/ASA</label>
+          <div class="value-pill-container" id="film-iso-pill-container" data-testid="iso-pills">
+            <button class="value-pill" data-value="25" data-testid="iso-pill-25">25</button>
+            <button class="value-pill" data-value="50" data-testid="iso-pill-50">50</button>
+            <button class="value-pill" data-value="100" data-testid="iso-pill-100">100</button>
+            <button class="value-pill" data-value="125" data-testid="iso-pill-125">125</button>
+            <button class="value-pill" data-value="160" data-testid="iso-pill-160">160</button>
+            <button class="value-pill" data-value="200" data-testid="iso-pill-200">200</button>
+            <button class="value-pill" data-value="320" data-testid="iso-pill-320">320</button>
+            <button class="value-pill" data-value="400" data-testid="iso-pill-400">400</button>
+            <button class="value-pill" data-value="800" data-testid="iso-pill-800">800</button>
+            <button class="value-pill" data-value="1600" data-testid="iso-pill-1600">1600</button>
+            <button class="value-pill" data-value="3200" data-testid="iso-pill-3200">3200</button>
+          </div>
+        </div>
+        
+        <div class="control-group">
+          <label>Reciprocity Profile</label>
+          <div class="radio-group" data-testid="reciprocity-profiles">
+            <div class="radio-option">
+              <input type="radio" id="profile-none" name="reciprocity-profile" value="none" checked data-testid="reciprocity-profile-none">
+              <span></span>
+              <label for="profile-none">None</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="profile-kodak-ultramax" name="reciprocity-profile" value="kodak-ultramax" data-testid="reciprocity-profile-kodak-ultramax">
+              <span></span>
+              <label for="profile-kodak-ultramax">UltraMax 400</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="profile-paper" name="reciprocity-profile" value="paper" data-testid="reciprocity-profile-paper">
+              <span></span>
+              <label for="profile-paper">Paper</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="profile-modern" name="reciprocity-profile" value="bw-modern" data-testid="reciprocity-profile-bw-modern">
+              <span></span>
+              <label for="profile-modern">Modern B&W</label>
+            </div>
+          </div>
+        </div>
+        
+        <div id="reciprocity-container" data-testid="reciprocity-graph-container">
+          <canvas id="reciprocity-graph" width="400" height="200" data-testid="reciprocity-graph"></canvas>
+        </div>
+        
+        <div class="formula-display">
+          <div class="formula-title">Reciprocity Graph</div>
+          Shows how exposure times are adjusted for long exposures. The dashed line represents no correction, while the red curve shows the actual correction applied.
+        </div>
+      </section>
+      
+      <!-- Light Metering Module -->
+      <section class="module light-metering" data-testid="light-meter-container">
+        <h2 class="module-title">Light Metering</h2>
+        
+        <div id="light-meter-module">
+          <!-- NewLightMeterUI will render its content here -->
+        </div>
+        
+      </section>
+      
+      <!-- Exposure Calculation -->
+      <section class="module exposure-calculation" data-testid="exposure-container">
+        <h2 class="module-title">Exposure Calculation</h2>
+        
+        <div class="result-display">
+          <!-- Results first - clear and prominent -->
+          <div class="exposure-row">
+            <label>Metered Shutter Speed</label>
+            <div class="calculated-value" id="metered-speed" data-testid="metered-speed">--</div>
+          </div>
+          
+          <div class="exposure-row">
+            <label>Final Adjusted Shutter Speed</label>
+            <div class="calculated-value" id="adjusted-speed" data-testid="adjusted-speed">--</div>
+          </div>
+          
+          <!-- Explanations and formulas after the results -->
+          <div class="formula-section">
+            <div class="formula-display" data-testid="metered-formula-display">
+              <div class="formula-title">Exposure Formula</div>
+              Exposure Time = (f-stop)<sup>2</sup> ÷ 2<sup>EV at film ISO</sup>
+              <div class="formula-example" id="metered-formula-example">(166.7)<sup>2</sup> ÷ 2<sup>10</sup> = 27.1 seconds</div>
+            </div>
+            
+            <div class="formula-display" data-testid="reciprocity-formula-display">
+              <div class="formula-title">Reciprocity Correction</div>
+              Adjusted Time = Metered Time × Correction Factor
+              <div class="formula-example" id="reciprocity-formula-example">1.5× (1-10s), 2× (10-100s), 3× (>100s)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Timer Module -->
+      <section class="module timer" data-testid="timer-container">
+        <h2 class="module-title">Timer</h2>
+        
+        <div class="timer-main-display-area"> 
+          <div class="timer-display" id="timer-display" data-testid="timer-display" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <span id="timer-digits" class="timer-digits-display" style="display: block; width: 100%; line-height: 1.1;">00:00:00</span>
+            <span id="original-duration-value" class="timer-original-duration-display" style="display: block; width: 100%; font-size: 0.3em; color: rgba(255, 255, 255, 0.7); margin-top: 0.5em;">N/A</span>
+          </div>
+        </div>
+        
+        <div class="timer-controls">
+          <button id="timer-start-button" class="primary" data-testid="timer-start-button">Start</button>
+          <button id="timer-pause-button" data-testid="timer-pause-button">Stop</button>
+          <button id="reset-timer" data-testid="timer-reset">RESET</button>
+        </div>
+      </section>
+      
+      <!-- Notification Area -->
+      <div id="notification-container" data-testid="notification-container" style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; display: none;">
+        <p id="notification-message" data-testid="notification-message" style="background-color: #333; color: white; padding: 10px 20px; border-radius: 5px;"></p>
+      </div>
+      
+    </main>
+    
+    <footer>
+      <p class="text-muted">Pinhole Exposure Calculator - Rams Edition 2025</p>
+    </footer>
+  </div>
+  
+  <!-- JavaScript Imports -->
+  <script type="module" src="ui/ui-coordinator.js"></script>
+  <!-- <script>
+    // Register service worker for PWA
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').then(function(registration) {
+        console.log('Service Worker registered with scope:', registration.scope);
+      }).catch(function(error) {
+        console.log('Service Worker registration failed:', error);
+      });
+    }
+  </script> -->
+</body>
+</html>

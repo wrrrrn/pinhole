@@ -1,0 +1,491 @@
+/* 
+ * Pinhole Photography Assistant - Rams Edition
+ * Light Meter Module Styles
+ */
+
+/* ===== LIGHT METER WIDGET ===== */
+.light-meter-widget {
+  padding: var(--spacing-md) 0;
+}
+
+.light-meter-widget .tab-content {
+  padding: var(--spacing-md) 0;
+}
+
+/* Mode Selector */
+.mode-selector {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-lg);
+  padding: 0;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.mode-selector button {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-medium);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  text-align: center;
+}
+
+.mode-selector button:hover {
+  color: var(--color-text-primary);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.mode-selector button.active {
+  color: var(--color-background);
+  background-color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* Main Value Display Area */
+.main-value-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  padding-top: var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+  padding-left: var(--spacing-md);
+  padding-right: var(--spacing-md);
+  background-color: var(--color-text);  
+  border-radius: 0;  
+  min-height: 200px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.value-display-main {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.value-display-main .primary-value {
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--color-background);  
+  margin: 0;
+}
+
+.value-display-main .unit {
+  font-size: var(--font-large);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);  
+  margin-left: var(--spacing-xs);
+}
+
+.value-display-main .primary-unit {
+  color: var(--color-background);  
+}
+
+.value-display-main .scenario-name {
+  font-size: var(--font-medium);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: var(--spacing-xs);
+  color: var(--color-background);  
+}
+
+.value-display-main .secondary-value {
+  font-size: var(--font-small);
+  line-height: 1.3;
+  margin-top: var(--spacing-xxs);
+  color: rgba(255, 255, 255, 0.8);  
+}
+
+.value-display-main .condition-range-display {
+  font-size: var(--font-x-small);
+  color: rgba(255, 255, 255, 0.6);  
+  margin-top: var(--spacing-xxs);
+}
+
+/* Adjustment Buttons */
+.adjustment-button {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-size: var(--font-large);
+  font-weight: 500;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+
+.adjustment-button:hover {
+  background-color: var(--color-control);
+  border-color: var(--color-accent);
+}
+
+.adjustment-button:active {
+  background-color: var(--color-control-active);
+  transform: scale(0.95);
+}
+
+/* Fine adjustment controls */
+.fine-adjustment-controls {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  margin-top: var(--spacing-sm);
+}
+
+/* Make fine adjustment buttons have smaller text */
+.adjustment-button.fine-adjust {
+  font-size: 16px;
+}
+
+/* Main Slider */
+input[type="range"].slider.main-slider {
+  flex-grow: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--color-border);
+  outline: none;
+  margin: var(--spacing-md) 0;
+  border-radius: 2px;
+  display: none;
+}
+
+input[type="range"].slider.main-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--color-accent);
+  cursor: pointer;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input[type="range"].slider.main-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--color-accent);
+  cursor: pointer;
+  border-radius: 50%;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Visual Scale Container */
+.visual-scale-container {
+  margin-bottom: var(--spacing-md);
+  padding: 0 var(--spacing-md);
+}
+
+.gradient-bar {
+  position: relative;
+  width: 100%;
+  height: 48px;
+  border-radius: 0;  
+  background: linear-gradient(to right, 
+    #1e3a8a,     /* Night/Very Low Light */
+    #1d4ed8,     /* Low Indoor/Outdoor */
+    #60a5fa,     /* Moderate Light */
+    #fbbf24,     /* Overcast/Indoor */
+    #f59e0b,     /* Indirect Daylight */
+    #d97706      /* Direct Sunlight */
+  );
+  cursor: pointer;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.gradient-marker {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 3px;
+  background-color: white;
+  border-radius: 1px;
+  box-shadow: 0 0 2px rgba(0,0,0,0.5);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+/* Light level displays */
+.current-scenario {
+  position: absolute;
+  font-size: 12px;
+  color: #000;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 4px 8px;
+  border-radius: 4px;
+  transform: translate(-50%, -120%);
+  z-index: 15;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  pointer-events: none;
+}
+
+.light-level-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding: 0 5px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.light-level-marker {
+  font-size: 12px;
+  color: var(--color-text-primary);
+  flex: 1;
+  text-align: center;
+  position: relative;
+  font-weight: normal;
+}
+
+/* Meter input groups */
+.meter-input-group {
+  border: 1px solid var(--color-border);
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.meter-input-group.active .slider-control:hover {
+  background-color: rgba(var(--color-accent-rgb), 0.07);
+}
+
+.meter-input {
+  opacity: 0.7;
+}
+
+.meter-input.active {
+  opacity: 1;
+}
+
+.meter-input:not(.active) output {
+  visibility: hidden;
+}
+
+.meter-input:not(.active) span {
+  opacity: 0.5;
+}
+
+/* Loading state */
+.light-meter-container--loading [data-testid="lux-primary-value"],
+.light-meter-container--loading [data-testid="lux-scenario-name"],
+.light-meter-container--loading [data-testid="lux-condition-range-display"],
+.light-meter-container--loading [data-testid="ev-primary-value"],
+.light-meter-container--loading [data-testid="ev-scenario-name"],
+.light-meter-container--loading [data-testid="ev-condition-range-display"] {
+  visibility: hidden;
+}
+
+/* Control buttons */
+.control-button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-medium);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background-color: var(--color-control);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+}
+
+.control-button:hover {
+  background-color: var(--color-control-hover);
+  border-color: var(--color-border-hover);
+}
+
+.control-button:active {
+  background-color: var(--color-control-active);
+}
+
+/* Manual controls */
+.manual-controls {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+}
+
+.manual-controls .control-button {
+  min-width: 40px;
+}
+
+/* Condition Pills */
+.condition-pills-container {
+  position: relative;
+  width: 100%;
+  height: 36px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 8px 5px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.condition-pills-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.condition-pills-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.condition-pills-container::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 10px;
+  border: 2px solid #f1f1f1;
+}
+
+.condition-pill {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background-color: var(--color-control);
+  color: var(--color-text);
+  font-size: var(--font-small);
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid var(--color-border);
+  outline: none;
+  line-height: 1;
+  /* Remove box-shadow to match original design */
+  box-shadow: none;
+  z-index: 10;
+  flex-shrink: 0;
+  margin-right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Remove any text shadow */
+  text-shadow: none;
+}
+
+.condition-pill.active {
+  background-color: var(--color-accent);
+  color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  border-color: var(--color-accent);
+  font-weight: bold;
+  z-index: 11;
+}
+
+.meter-container .condition-pills-container:not(:empty) {
+  border-bottom: 1px solid var(--border-color-soft);
+  margin-top: 5px;
+}
+
+.meter-container .input-group .condition-pills-container {
+  margin-left: -10px;
+  margin-right: -10px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Camera controls within light meter */
+.light-meter-widget .camera-controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.light-meter-widget .camera-video {
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  object-fit: cover;
+  display: block;
+}
+
+/* Camera overlay buttons - positioned below the main text display */
+.light-meter-widget .camera-overlay-buttons {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+.light-meter-widget .camera-overlay-buttons > button {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.light-meter-widget .camera-overlay-buttons > button:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.light-meter-widget .camera-status {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+}
+
+.light-meter-widget .camera-error {
+  font-size: 12px;
+  color: #ef4444;
+  text-align: center;
+  padding: 4px 8px;
+  background-color: rgba(239, 68, 68, 0.2);
+  border-radius: 4px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .light-meter-widget .camera-video {
+    max-width: 100%;
+    height: 200px;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .meter-method {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .meter-method .radio-option {
+    width: 100%;
+  }
+}

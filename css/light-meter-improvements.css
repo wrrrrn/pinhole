@@ -1,0 +1,258 @@
+/* Light Meter UI Improvements */
+
+/* Style condition pills like value pills (focal length/ISO pills) */
+.condition-pill {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  margin-right: 8px;
+  border-radius: 16px;
+  background-color: var(--color-control);
+  font-size: var(--font-medium);
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+  line-height: 1;
+  color: var(--color-text-primary);
+  display: inline-block;
+  box-shadow: none !important;
+}
+
+.condition-pill:hover {
+  background-color: var(--color-control-hover);
+  transform: translateY(-1px);
+}
+
+.condition-pill.active,
+.condition-pill:active {
+  background-color: var(--color-accent);
+  color: var(--color-background);
+  transform: translateY(0);
+  box-shadow: none !important;
+}
+
+.condition-pill:last-child {
+  margin-right: 0;
+}
+
+/* Make selected mode button more prominent - aggressive override */
+/* First, reset ALL button styles in mode-selector */
+.light-meter-widget .mode-selector button {
+  /* Reset all inherited button styles */
+  all: unset;
+  
+  /* Then apply our specific styles */
+  display: inline-block;
+  flex-grow: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: var(--font-family);
+  font-size: var(--font-medium);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  box-sizing: border-box;
+  
+  /* Explicitly disable ALL transitions and animations */
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+  -webkit-transition: none !important;
+  -moz-transition: none !important;
+  -o-transition: none !important;
+}
+
+/* Hover state */
+.light-meter-widget .mode-selector button:hover {
+  color: var(--color-text-primary);
+  background-color: rgba(255, 255, 255, 0.05);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  
+  /* No transitions on hover either */
+  transition: none !important;
+  transform: none !important;
+}
+
+/* Active state */
+.light-meter-widget .mode-selector button.active {
+  color: var(--color-text-primary);
+  border-bottom: 3px solid var(--color-accent);
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.1);
+  
+  /* No transitions on active either */
+  transition: none !important;
+  transform: none !important;
+}
+
+/* Remove focus styles */
+.light-meter-widget .mode-selector button:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Remove active press effect */
+.light-meter-widget .mode-selector button:active {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Kill any pseudo elements that might be causing issues */
+.light-meter-widget .mode-selector button::before,
+.light-meter-widget .mode-selector button::after,
+.light-meter-widget .mode-selector button.active::before,
+.light-meter-widget .mode-selector button.active::after {
+  display: none !important;
+}
+
+/* Ensure condition pills container matches value pill container styling */
+.condition-pills-container,
+.condition-pills {
+  display: flex !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: var(--spacing-xs) 0;
+  gap: 8px;
+  /* Critical: Remove flex-wrap to ensure single row */
+  flex-wrap: nowrap !important;
+  -webkit-overflow-scrolling: touch;
+  /* Ensure container doesn't shrink */
+  flex-shrink: 0;
+  /* Set explicit height to prevent wrapping */
+  height: auto;
+  max-height: 50px;
+}
+
+.condition-pills-container::-webkit-scrollbar,
+.condition-pills::-webkit-scrollbar {
+  display: none;
+}
+
+/* Remove all shadows from condition pills */
+.condition-pill {
+  box-shadow: none !important;
+  /* Ensure pills don't shrink like value pills */
+  flex-shrink: 0 !important;
+  /* Ensure inline-flex display */
+  display: inline-flex !important;
+  white-space: nowrap !important;
+}
+
+.condition-pill.active {
+  box-shadow: none !important;
+}
+
+/* Mobile-specific fixes for condition pills */
+@media (max-width: 768px) {
+  .condition-pills-container,
+  .condition-pills {
+    /* Ensure proper horizontal scrolling */
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    /* Add some padding for better touch targets */
+    padding: 8px 5px;
+  }
+  
+  .condition-pill {
+    /* Ensure pills don't shrink */
+    flex: 0 0 auto;
+    /* Better touch targets on mobile */
+    min-height: 36px;
+    padding: 8px 12px;
+    /* Snap to position for better UX */
+    scroll-snap-align: start;
+  }
+}
+
+/* Override any conflicting margins for condition pills container */
+.meter-container .condition-pills-container,
+.meter-container .input-group .condition-pills-container,
+.meter-container .condition-pills,
+.meter-container .input-group .condition-pills {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 5px !important;
+  padding-right: 5px !important;
+}
+
+/* Fix camera button positioning */
+.light-meter-widget .camera-controls {
+  position: relative !important;
+  overflow: hidden;
+}
+
+.light-meter-widget .camera-overlay-buttons {
+  position: absolute;
+  bottom: 10px !important; /* Reduced from 20px to ensure it stays within bounds */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+/* Ensure main value area contains camera controls properly */
+.main-value-area.camera-mode {
+  overflow: hidden;
+  position: relative;
+}
+
+/* Mobile-specific camera button fixes */
+@media (max-width: 768px) {
+  .light-meter-widget .camera-overlay-buttons {
+    bottom: 10px !important;
+  }
+  
+  .light-meter-widget .camera-overlay-buttons > button {
+    padding: 10px 20px;
+    font-size: 16px;
+    /* Ensure button has proper touch target size */
+    min-height: 44px;
+  }
+}
+
+/* Remove focus outline from value pills */
+.value-pill:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.value-pill:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Ensure active/selected pills have no border or outline */
+.value-pill.active:focus,
+.value-pill.selected:focus {
+  outline: none !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2) !important;
+}
+
+/* Ensure scenario pills are visible in camera mode */
+.camera-mode .scenario-display {
+  display: block !important;
+  visibility: visible !important;
+}
+
+.camera-mode .value-pill-container {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Position scenario pills properly in camera mode */
+.camera-mode .scenario-display {
+  position: relative;
+  z-index: 5;
+  margin-top: 10px;
+}

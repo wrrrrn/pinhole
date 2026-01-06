@@ -1,0 +1,36 @@
+{
+  "name": "pinhole-photography-assistant",
+  "version": "1.0.0",
+  "description": "A Progressive Web App (PWA) that helps pinhole photographers calculate exposure times based on camera specifications, film sensitivity, and light readings.",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "test": "node_modules/jest/bin/jest.js",
+    "test:watch": "node_modules/jest/bin/jest.js --watch",
+    "test:coverage": "node_modules/jest/bin/jest.js --coverage",
+    "build": "tsc && mkdir -p build_ts/css build_ts/assets && cp index.html manifest.json sw.js favicon.ico build_ts/ && cp -R css/* build_ts/css/ && cp -R assets/* build_ts/assets/",
+    "dev": "tsc --watch"
+  },
+  "keywords": [
+    "pinhole",
+    "photography",
+    "exposure",
+    "calculator",
+    "pwa"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@babel/core": "^7.27.1",
+    "@babel/preset-env": "^7.27.2",
+    "@testing-library/dom": "^9.3.0",
+    "@testing-library/jest-dom": "^5.16.5",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.15.21",
+    "babel-jest": "^29.7.0",
+    "jest": "^29.5.0",
+    "jest-environment-jsdom": "^29.5.0",
+    "ts-jest": "^29.3.4",
+    "typescript": "^5.8.3"
+  }
+}

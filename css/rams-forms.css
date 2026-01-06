@@ -1,0 +1,308 @@
+/* 
+ * Pinhole Photography Assistant - Rams Edition
+ * Form Controls and Inputs
+ */
+
+/* ===== FORM CONTROLS ===== */
+.control-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.control-group > label {
+  font-size: 18px;
+  color: var(--color-text-primary);
+  font-weight: normal;
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-medium);
+  color: var(--color-text-primary);
+}
+
+input, select, button {
+  font-family: var(--font-family);
+}
+
+/* ===== BUTTONS ===== */
+button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-medium);
+  font-weight: 500;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  background-color: var(--color-button-background-neutral);
+  color: var(--color-button-text-neutral);
+  text-align: center;
+}
+
+button:hover {
+  background-color: var(--color-control-active);
+}
+
+button:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+
+button.primary, button.accent {
+  background-color: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent);
+  font-weight: 500;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+button.primary:hover, button.accent:hover {
+  background-color: #e63329;
+  border-color: #e63329;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+button.primary:active, button.accent:active {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ===== SLIDERS ===== */
+.slider-control {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.slider-control input[type="range"] {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: var(--color-border);
+  outline: none;
+  margin-right: var(--grid-2);
+  position: relative;
+}
+
+.slider-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+.slider-control input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+  border: none;
+}
+
+/* Notched sliders */
+.slider-control input[type="range"].notched {
+  background-image: repeating-linear-gradient(to right, 
+    transparent, transparent calc(25% - 1px), 
+    var(--color-text-muted) calc(25% - 1px), var(--color-text-muted) calc(25% + 1px),
+    transparent calc(25% + 1px), transparent calc(50% - 1px),
+    var(--color-text-muted) calc(50% - 1px), var(--color-text-muted) calc(50% + 1px),
+    transparent calc(50% + 1px), transparent calc(75% - 1px),
+    var(--color-text-muted) calc(75% - 1px), var(--color-text-muted) calc(75% + 1px),
+    transparent calc(75% + 1px), transparent 100%
+  ) !important;
+  background-size: 100% 2px !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+/* Value output styling */
+.slider-control output {
+  min-width: 40px;
+  font-weight: 500;
+  text-align: right;
+  font-size: var(--font-medium);
+  color: var(--color-text-primary);
+}
+
+/* ===== RADIO BUTTONS ===== */
+.radio-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: flex-start;
+  gap: 2rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.radio-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.radio-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.radio-option label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--color-text-primary);
+  padding-left: 28px;
+  position: relative;
+  margin-bottom: 0;
+}
+
+.radio-option label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-background);
+}
+
+.radio-option input[type="radio"]:checked + label::before {
+  border-color: var(--color-accent);
+}
+
+.radio-option input[type="radio"]:checked + label::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+/* Meter method specific styling */
+.meter-method .radio-option label {
+  padding-left: 2rem;
+  font-size: 16px;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.meter-method .radio-option:not(:has(input:checked)) label::after {
+  content: "----";
+  margin-left: 0.5rem;
+  color: var(--color-text-secondary);
+  opacity: 0.5;
+}
+
+.meter-method input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+}
+
+.meter-method input[type="radio"] + span {
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-background);
+}
+
+.meter-method input[type="radio"]:checked + span {
+  border-color: var(--color-accent);
+}
+
+.meter-method input[type="radio"]:checked + span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+/* ===== VALUE PILLS ===== */
+.value-pill {
+  padding: 8px 16px;
+  border-radius: 20px;
+  background-color: var(--color-control);
+  color: var(--color-text);
+  font-size: var(--font-medium);
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  border: none;
+  outline: none;
+  line-height: 1;
+}
+
+.value-pill.active,
+.value-pill.selected {
+  background-color: var(--color-accent);
+  color: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.value-pill-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  padding: 4px 0;
+}
+
+.value-pill-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.value-pill-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.value-pill-container::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 10px;
+  border: 2px solid #f1f1f1;
+}
+
+.value-pill-container::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
+}
+
+.value-pill-container .pill {
+  margin-right: 8px;
+  flex-shrink: 0;
+}
